@@ -1,0 +1,2 @@
+# The upstream wellmanifest/report conformance checker uses JSON Schema 2020-12.
+jsonschema==4.26.0

@@ -1,0 +1,23 @@
+{
+  "schema": "wellmanifest.slm/attempt/v1",
+  "uri": "gitev://source/src/query.py?sha256=ccf0683d6b1c2b8d49d2b92dfe2b16dedd0e0c6f8d048e5cbd977067e054528a#L1-L2",
+  "urn": "urn:gitev:slice:f9467895dac1cdf7131d1a70823cbb51bca82fb719c9cb501fa8ede3ba936a6b",
+  "expected_pin": "42fa695eb607508e7875c327874c84b2952b9745e712191668111835d20099ed",
+  "observed_pin": "42fa695eb607508e7875c327874c84b2952b9745e712191668111835d20099ed",
+  "context": 4096,
+  "input": 192,
+  "reserve": 320,
+  "margin": 512,
+  "attempt": 1,
+  "limit": 2,
+  "facts": {
+    "CONTEXT_MINIMIZED": true,
+    "HINTS_VERIFIED": true,
+    "REPLY_COMPLETE": true,
+    "PATCH_CONFINED": true,
+    "EXECUTION_ISOLATED": true,
+    "BEHAVIOR_VERIFIED": false,
+    "EVIDENCE_SAFE": true,
+    "INTEGRATION_VERIFIED": false
+  }
+}

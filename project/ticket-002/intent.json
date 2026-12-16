@@ -1,0 +1,104 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-002",
+  "summary": "Document and verify SLM slicing, isolation and benchmark evidence",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-002/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/**",
+    "operations/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "placement": {
+    "home": "wellmanifest",
+    "shape": "domain_pack",
+    "adopt": [
+      "wellmanifest/new-project",
+      "wellmanifest/worktrees",
+      "wellmanifest/policy-dsl",
+      "wellmanifest/docs",
+      "wellmanifest/logs",
+      "wellmanifest/report"
+    ]
+  },
+  "delivery": {
+    "acceptedBaseSha": "f8fb4b0f6e1d374f4683ab9cbbb403e0e018fcb8",
+    "targetBranch": "main",
+    "outcome": "Deliver the SLM protocol and a reproducible analysis of the GitEv pilot with local conformance checks, subject to independent review after the policy PR.",
+    "nonGoals": [
+      "Change the frozen policy or provider routing, merge or deploy."
+    ],
+    "complexity": "L",
+    "estimatedMinutes": 40,
+    "budgets": {
+      "maxImplementationFiles": 12,
+      "maxAffectedComponents": 3,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 1
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Evaluate policy IR using trusted facts, inspect a synthetic log chain and bind a bounded report to immutable observations.",
+      "components": [
+        {
+          "name": "documents",
+          "paths": [
+            "docs/**"
+          ]
+        },
+        {
+          "name": "verification",
+          "paths": [
+            "operations/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Local SLM evidence checker"
+      ],
+      "dataChanges": [
+        "SLM report manifest and synthetic event examples"
+      ],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Keep the prior host configuration and withdraw the candidate."
+    },
+    "runtimeDependencies": [
+      "jsonschema==4.26.0"
+    ],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -B -m unittest discover -s operations"
+        ],
+        "evidence": "Adversarial and positive conformance tests."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -B operations/verify.py --help",
+          "./project/governance-check.sh --base f8fb4b0f6e1d374f4683ab9cbbb403e0e018fcb8"
+        ],
+        "evidence": "Original Docs, Logs and Report checks and comparison with policy base."
+      }
+    ]
+  }
+}
