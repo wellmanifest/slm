@@ -1,0 +1,98 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-003",
+  "summary": "Compare GitEv held-out repairs with SLM field trials",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-003/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/slm-field-trials.json",
+    "docs/analysis/slm-field-trials.md",
+    "docs/analysis/slm-field-trials.report.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "placement": {
+    "home": "wellmanifest",
+    "shape": "domain_pack",
+    "adopt": [
+      "wellmanifest/new-project",
+      "wellmanifest/worktrees",
+      "wellmanifest/policy-dsl",
+      "wellmanifest/docs",
+      "wellmanifest/logs",
+      "wellmanifest/report"
+    ]
+  },
+  "delivery": {
+    "acceptedBaseSha": "7f993da4695930b2d26849ab6ee3582da89693b0",
+    "targetBranch": "main",
+    "outcome": "Document separate SLM field trials, aggregated GitEv observations and bounded diagnostics for independent publication.",
+    "nonGoals": [
+      "Change policy, publish raw answers or claim production readiness."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 40,
+    "budgets": {
+      "maxImplementationFiles": 12,
+      "maxAffectedComponents": 3,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 1
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep trial cohorts separate and bind findings to hashed observations.",
+      "components": [
+        {
+          "name": "documents",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/slm-field-trials.json",
+            "docs/analysis/slm-field-trials.md",
+            "docs/analysis/slm-field-trials.report.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [
+        "Redacted comparison and report manifest"
+      ],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Keep the prior host configuration and withdraw the candidate."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -B -m unittest discover -s operations"
+        ],
+        "evidence": "SLM policy and log checks plus trial replay."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh --base 7f993da4695930b2d26849ab6ee3582da89693b0"
+        ],
+        "evidence": "Docs and Report contract validation and scope gate."
+      }
+    ]
+  }
+}

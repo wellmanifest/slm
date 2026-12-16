@@ -1,0 +1,119 @@
+{
+  "id": "slm-field-trials",
+  "title": "Które błędy SLM wykrywa dopiero kontrola kodu?",
+  "owner": "wellmanifest/slm",
+  "version": 1,
+  "status": "draft",
+  "kind": "analysis",
+  "created": "2026-12-16",
+  "updated": "2026-12-16",
+  "review_after": "2027-01-16",
+  "schema": "wellmanifest.report/manifest/v1",
+  "authority": "none",
+  "document": {
+    "path": "docs/analysis/slm-field-trials.md",
+    "index_path": "docs/README.md",
+    "sha256": "05075a6ed3d21ccb7dd025cb66070dd52d9773eadf7f8e50dd069ffbaabaa675"
+  },
+  "scope": {
+    "repositories": [
+      "wellmanifest/slm"
+    ],
+    "subjects": [
+      {
+        "id": "slm-policy",
+        "repository": "wellmanifest/slm",
+        "revision": "7f993da4695930b2d26849ab6ee3582da89693b0"
+      }
+    ],
+    "exclusions": [
+      "Ocena wdrożeń. Próby diagnostyczne poza mianownikiem pokrycia."
+    ]
+  },
+  "coverage": {
+    "state": "complete",
+    "unit": "zadanie refaktoryzacji w repozytorium",
+    "expected": 6,
+    "observed": 6
+  },
+  "assessment": "not_assessed",
+  "findings": [
+    {
+      "id": "field",
+      "kind": "fact",
+      "text": "W obu seriach żaden wariant pierwszej próby bez korekty nie spełnił wszystkich kryteriów.",
+      "evidence_ids": [
+        "first",
+        "paired"
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "kind": "fact",
+      "text": "Na pięciu nowych funkcjach 0/5 i 3/5. Dwie oddzielne interwencje diagnostyczne zakończyły się powodzeniem.",
+      "evidence_ids": [
+        "gitev"
+      ]
+    },
+    {
+      "id": "gate",
+      "kind": "recommendation",
+      "text": "Porównać diagnostykę kompilatora i sprawdzić strukturę kodu.",
+      "evidence_ids": [
+        "policy",
+        "paired"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "policy",
+      "kind": "source",
+      "subject_id": "slm-policy",
+      "reference": "repo://wellmanifest/slm@7f993da4695930b2d26849ab6ee3582da89693b0/.governance/slm.policy",
+      "sha256": "650652612d377811ccd265960080d41689e3260bf7977b4372c99b7f6eec38f1"
+    },
+    {
+      "id": "first",
+      "kind": "observation",
+      "subject_id": "slm-policy",
+      "reference": "artifact:sha256:67829fa1b5e2ff185473a4b30d5ebc20fbf682e9cd68681d1444ff084bd5a22f",
+      "sha256": "67829fa1b5e2ff185473a4b30d5ebc20fbf682e9cd68681d1444ff084bd5a22f"
+    },
+    {
+      "id": "paired",
+      "kind": "observation",
+      "subject_id": "slm-policy",
+      "reference": "artifact:sha256:6b7602d3a391a30e712cd6e42b89b62c9fe7e172cf389b499bb9b1c5e00f7cef",
+      "sha256": "6b7602d3a391a30e712cd6e42b89b62c9fe7e172cf389b499bb9b1c5e00f7cef"
+    },
+    {
+      "id": "gitev",
+      "kind": "observation",
+      "subject_id": "slm-policy",
+      "reference": "artifact:sha256:fb34e225770027c799c10b4c4db0928ad5b7a66c277002fa1eb20f852040e754",
+      "sha256": "fb34e225770027c799c10b4c4db0928ad5b7a66c277002fa1eb20f852040e754"
+    }
+  ],
+  "checks": [],
+  "limitations": [
+    "Małe zbiory i wskazówki dobierane po obserwacji błędów."
+  ],
+  "next_actions": [
+    {
+      "description": "Zbadać osobno podpis funkcji i wskazówkę algorytmiczną.",
+      "owner": "wellmanifest/slm",
+      "resume_when": "Dostępny nowy zbiór porównawczy."
+    }
+  ],
+  "redaction": {
+    "state": "not_checked",
+    "evidence_ids": []
+  },
+  "publication": {
+    "state": "local",
+    "revision": null,
+    "pull_request": null,
+    "evidence_ids": []
+  }
+}
