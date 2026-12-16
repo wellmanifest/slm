@@ -4,6 +4,7 @@
 2. [Analiza pilota i hipotezy do sprawdzenia](analysis/slm-benchmark.md)
 3. [Manifest dowodów Report](analysis/slm-benchmark.report.json)
 4. [Reguły Policy DSL](../.governance/slm.policy) i [powiązania wersji](../.governance/slm.lock.json)
+5. [Wyniki GitEv i sześciu refaktoryzacji](analysis/slm-field-trials.md) · [Manifest](analysis/slm-field-trials.report.json) · [Pomiary](analysis/slm-field-trials.json)
 
 ## Sprawdzenie pojedynczej próby
 
