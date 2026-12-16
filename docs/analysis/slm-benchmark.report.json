@@ -1,0 +1,104 @@
+{
+  "id": "slm-benchmark",
+  "title": "Co można wywnioskować z pilota SLM",
+  "owner": "wellmanifest/slm",
+  "version": 1,
+  "status": "draft",
+  "kind": "analysis",
+  "created": "2026-12-16",
+  "updated": "2026-12-16",
+  "review_after": "2027-01-16",
+  "schema": "wellmanifest.report/manifest/v1",
+  "authority": "none",
+  "document": {
+    "path": "docs/analysis/slm-benchmark.md",
+    "index_path": "docs/README.md",
+    "sha256": "db1a39d886d90af61fe80a514cccedcd733a3dc50b7f8ea541ad9ffdddaeec3c"
+  },
+  "scope": {
+    "repositories": [
+      "wellmanifest/slm"
+    ],
+    "subjects": [
+      {
+        "id": "slm-policy",
+        "repository": "wellmanifest/slm",
+        "revision": "f8fb4b0f6e1d374f4683ab9cbbb403e0e018fcb8"
+      }
+    ],
+    "exclusions": [
+      "Wdrożenie i porównania produkcyjne poza pilotem."
+    ]
+  },
+  "coverage": {
+    "state": "complete",
+    "unit": "zapisana odpowiedź z pilota",
+    "expected": 40,
+    "observed": 40
+  },
+  "assessment": "not_assessed",
+  "findings": [
+    {
+      "id": "samples",
+      "kind": "fact",
+      "text": "W pięciu nowych zadaniach wariant z przykładami uzyskał 1/5, a ze wskazówkami 4/5.",
+      "evidence_ids": [
+        "pilot"
+      ]
+    },
+    {
+      "id": "algorithm",
+      "kind": "hypothesis",
+      "text": "Trafna wskazówka może ograniczyć błędy doboru operacji.",
+      "evidence_ids": [
+        "pilot"
+      ]
+    },
+    {
+      "id": "validation",
+      "kind": "recommendation",
+      "text": "Zachować niezależne testy zachowania i integracji.",
+      "evidence_ids": [
+        "policy",
+        "pilot"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "policy",
+      "kind": "source",
+      "subject_id": "slm-policy",
+      "reference": "repo://wellmanifest/slm@f8fb4b0f6e1d374f4683ab9cbbb403e0e018fcb8/.governance/slm.policy",
+      "sha256": "650652612d377811ccd265960080d41689e3260bf7977b4372c99b7f6eec38f1"
+    },
+    {
+      "id": "pilot",
+      "kind": "observation",
+      "subject_id": "slm-policy",
+      "reference": "artifact:sha256:ed0addf0e37c562dfb153cb3bbcb6cdc4bc3a6e7db56e91dc18a805fbeb7d170",
+      "sha256": "ed0addf0e37c562dfb153cb3bbcb6cdc4bc3a6e7db56e91dc18a805fbeb7d170"
+    }
+  ],
+  "checks": [],
+  "limitations": [
+    "Dziesięć funkcji syntetycznych. Nie badano zgodności wykonawców z całym standardem."
+  ],
+  "next_actions": [
+    {
+      "description": "Ocenić reguły na sparowanych rzeczywistych zmianach.",
+      "owner": "wellmanifest/slm",
+      "resume_when": "Dostępny oddzielny zbiór ticketów i porównywalne wyniki pełnych kontroli."
+    }
+  ],
+  "redaction": {
+    "state": "not_checked",
+    "evidence_ids": []
+  },
+  "publication": {
+    "state": "local",
+    "revision": null,
+    "pull_request": null,
+    "evidence_ids": []
+  }
+}
