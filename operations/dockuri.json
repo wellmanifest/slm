@@ -1,0 +1,89 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-slm",
+  "repository": "https://github.com/wellmanifest/slm",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "slm_rules",
+      "name": "slm_rules",
+      "uri": "proc://wellmanifest-slm/policy/rules/v1",
+      "desc": "Load and validate the pinned SLM Policy DSL v1 rule profile without executing a model.",
+      "effects": ["read"],
+      "runtimeRef": "operations/slm.py:rules",
+      "tags": ["slm", "policy", "rules"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "slm_addressed",
+      "name": "slm_addressed",
+      "uri": "proc://wellmanifest-slm/slice/addressed/v1",
+      "desc": "Verify that a Gitev slice URI and URN satisfy canonical addressing and SHA-256 binding.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/slm.py:addressed",
+      "tags": ["slm", "slice", "uri"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["uri", "urn"],
+        "properties": {
+          "uri": {"type": "string"},
+          "urn": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "slm_evaluate",
+      "name": "slm_evaluate",
+      "uri": "proc://wellmanifest-slm/attempt/evaluate/v1",
+      "desc": "Evaluate a bounded SLM attempt evidence record against the pinned v1 rule profile.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/slm.py:evaluate",
+      "tags": ["slm", "attempt", "evaluate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "profile"],
+        "properties": {
+          "item": {"type": "object"},
+          "profile": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "slm_load",
+      "name": "slm_load",
+      "uri": "proc://wellmanifest-slm/document/load/v1",
+      "desc": "Load a bounded (<= 64 KiB) UTF-8 JSON document with duplicate-key rejection.",
+      "effects": ["read"],
+      "runtimeRef": "operations/slm.py:load",
+      "tags": ["slm", "read", "json"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
