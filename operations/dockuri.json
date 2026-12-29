@@ -20,7 +20,36 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ATTEMPT_BOUNDED",
+          "BEHAVIOR_VERIFIED",
+          "CONTEXT_MINIMIZED",
+          "EVIDENCE_SAFE",
+          "EXECUTION_ISOLATED",
+          "HINTS_VERIFIED",
+          "INPUTS_CURRENT",
+          "INTEGRATION_VERIFIED",
+          "PATCH_CONFINED",
+          "REPLY_COMPLETE",
+          "SINGLE_TARGET",
+          "WITHIN_BUDGET"
+        ],
+        "properties": {
+          "ATTEMPT_BOUNDED": {"type": "string"},
+          "BEHAVIOR_VERIFIED": {"type": "string"},
+          "CONTEXT_MINIMIZED": {"type": "string"},
+          "EVIDENCE_SAFE": {"type": "string"},
+          "EXECUTION_ISOLATED": {"type": "string"},
+          "HINTS_VERIFIED": {"type": "string"},
+          "INPUTS_CURRENT": {"type": "string"},
+          "INTEGRATION_VERIFIED": {"type": "string"},
+          "PATCH_CONFINED": {"type": "string"},
+          "REPLY_COMPLETE": {"type": "string"},
+          "SINGLE_TARGET": {"type": "string"},
+          "WITHIN_BUDGET": {"type": "string"}
+        }
       }
     },
     {
@@ -62,7 +91,17 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assessment", "blockers", "authority"],
+        "properties": {
+          "assessment": {"type": "string", "enum": ["BLOCKED", "REVIEW"]},
+          "blockers": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "authority": {"type": "string", "const": "none"}
+        }
       }
     },
     {
@@ -82,7 +121,10 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": {
+          "type": ["string", "number", "boolean", "array", "object", "null"]
+        }
       }
     }
   ]
